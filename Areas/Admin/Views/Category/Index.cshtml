@@ -1,0 +1,105 @@
+@model IEnumerable<QuanLyBanHang.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục - Admin";
+}
+
+<div class="container my-5" style="max-width: 800px;">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div>
+            <h1 class="display-6 fw-bold text-gradient"><i class="bi bi-tags-fill me-2"></i>Quản Lý Danh Mục (Admin)</h1>
+            <p class="text-muted mb-0">Xem, thêm, sửa, xóa danh mục sản phẩm</p>
+        </div>
+        <div>
+            <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4 py-2 me-2">
+                <i class="bi bi-box-seam me-2"></i>Quản Lý Sản Phẩm
+            </a>
+            <a asp-action="Create" class="btn btn-primary-gradient px-4 py-2 rounded-pill shadow-sm">
+                <i class="bi bi-plus-circle me-2"></i>Thêm Danh Mục Mới
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 my-4 border rounded-3 bg-light shadow-sm">
+            <i class="bi bi-tags display-1 text-muted"></i>
+            <h3 class="mt-3">Chưa có danh mục nào</h3>
+            <p class="text-muted">Hãy bắt đầu bằng cách thêm danh mục đầu tiên vào hệ thống.</p>
+            <a asp-action="Create" class="btn btn-primary px-4 mt-2">Thêm ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light-indigo text-uppercase text-secondary font-weight-bold small">
+                        <tr>
+                            <th scope="col" class="ps-4" style="width: 150px;">Mã danh mục</th>
+                            <th scope="col">Tên danh mục</th>
+                            <th scope="col" class="text-end pe-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-secondary">
+                                    #@item.Id
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark fs-5">@item.Name</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group shadow-sm rounded-pill overflow-hidden bg-white">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary border-0 btn-sm py-2 px-3" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger border-0 btn-sm py-2 px-3" title="Xóa">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .text-gradient {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        color: white;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        color: white;
+    }
+    .bg-light-indigo {
+        background-color: #f5f3ff;
+    }
+    .btn-group .btn {
+        transition: all 0.2s;
+    }
+    .btn-group .btn:hover {
+        background-color: #f3f4f6;
+    }
+    table tbody tr {
+        transition: background-color 0.2s;
+    }
+    table tbody tr:hover {
+        background-color: #fafafa;
+    }
+</style>

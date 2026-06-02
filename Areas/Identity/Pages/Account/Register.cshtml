@@ -1,0 +1,103 @@
+@page
+@model QuanLyBanHang.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Đăng Ký Tài Khoản";
+}
+
+<div class="container my-5" style="max-width: 600px;">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-gradient text-white py-4 px-5 text-center">
+            <h2 class="card-title mb-0 fw-bold"><i class="bi bi-person-plus-fill me-3"></i>Đăng Ký Tài Khoản</h2>
+            <p class="text-white-50 mb-0">Tạo tài khoản mới để trải nghiệm dịch vụ</p>
+        </div>
+        <div class="card-body p-5">
+            <form asp-route-returnUrl="@Model.ReturnUrl" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <!-- Tên đăng nhập -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.UserName" class="form-control" placeholder="Tên đăng nhập" required />
+                    <label asp-for="Input.UserName"><i class="bi bi-person me-2"></i>Tên đăng nhập</label>
+                    <span asp-validation-for="Input.UserName" class="text-danger small"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.Email" class="form-control" type="email" placeholder="name@example.com" required />
+                    <label asp-for="Input.Email"><i class="bi bi-envelope me-2"></i>Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <!-- Họ và tên -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.FullName" class="form-control" placeholder="Nguyễn Văn A" required />
+                    <label asp-for="Input.FullName"><i class="bi bi-card-text me-2"></i>Họ và tên</label>
+                    <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.Address" class="form-control" placeholder="Địa chỉ" required />
+                    <label asp-for="Input.Address"><i class="bi bi-geo-alt me-2"></i>Địa chỉ</label>
+                    <span asp-validation-for="Input.Address" class="text-danger small"></span>
+                </div>
+
+                <!-- Mật khẩu -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.Password" class="form-control" type="password" placeholder="Mật khẩu" required />
+                    <label asp-for="Input.Password"><i class="bi bi-lock me-2"></i>Mật khẩu</label>
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <!-- Xác nhận mật khẩu -->
+                <div class="form-floating mb-5">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" type="password" placeholder="Xác nhận mật khẩu" required />
+                    <label asp-for="Input.ConfirmPassword"><i class="bi bi-shield-lock me-2"></i>Xác nhận mật khẩu</label>
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-primary-gradient btn-lg rounded-pill fw-bold py-3 shadow-sm">
+                        <i class="bi bi-check-circle me-2"></i>Đăng Ký
+                    </button>
+                </div>
+
+                <div class="text-center text-muted">
+                    <span>Đã có tài khoản? </span>
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none fw-semibold text-primary-color">Đăng nhập ngay</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .bg-gradient {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        color: white;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        color: white;
+    }
+    .text-primary-color {
+        color: #4f46e5;
+    }
+    .text-primary-color:hover {
+        color: #4338ca;
+    }
+    .form-control:focus {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 0.25rem rgba(129, 140, 248, 0.25);
+    }
+</style>

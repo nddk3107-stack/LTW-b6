@@ -1,0 +1,15 @@
+## Build outputs
+[Bb]in/
+[Oo]bj/
+
+## User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+## Visual Studio cache and settings
+.vs/
+
+## Rider cache and settings
+.idea/
+*.sln.iml

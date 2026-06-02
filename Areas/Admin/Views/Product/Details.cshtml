@@ -1,0 +1,83 @@
+@model QuanLyBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm - Admin";
+}
+
+<div class="container my-5" style="max-width: 900px;">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <!-- Khu vực hiển thị hình ảnh -->
+            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-4" style="min-height: 350px;">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded-4 shadow-sm object-fit-cover" style="max-height: 400px; width: 100%;" />
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-image display-1 text-muted"></i>
+                        <p class="text-muted mt-2">Không có hình ảnh</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Khu vực hiển thị thông tin -->
+            <div class="col-md-7 d-flex flex-column justify-content-between p-5">
+                <div>
+                    <!-- Danh mục badge -->
+                    <span class="badge badge-indigo rounded-pill px-3 py-2 mb-3">
+                        @(Model.Category?.Name ?? "Chưa phân loại")
+                    </span>
+
+                    <!-- Tên sản phẩm -->
+                    <h1 class="display-6 fw-bold text-dark mb-3">@Model.Name</h1>
+
+                    <!-- Giá bán -->
+                    <h3 class="text-success fw-bold mb-4">@Model.Price.ToString("#,##0") đ</h3>
+
+                    <!-- Mô tả sản phẩm -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-secondary border-bottom pb-2 mb-3">Mô tả sản phẩm</h5>
+                        <p class="text-muted leading-relaxed" style="white-space: pre-line;">
+                            @Model.Description
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Các nút hành động -->
+                <div class="d-flex gap-3 border-top pt-4 mt-3">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4 py-2 border flex-grow-1 text-center">
+                        <i class="bi bi-arrow-left me-2"></i>Quay lại
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary-gradient rounded-pill px-4 py-2 fw-bold shadow-sm flex-grow-1 text-center">
+                        <i class="bi bi-pencil-square me-2"></i>Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, #4f46e5, #06b6d4);
+        color: white;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        color: white;
+    }
+    .badge-indigo {
+        background-color: #e0e7ff;
+        color: #4338ca;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .leading-relaxed {
+        line-height: 1.6;
+    }
+</style>
